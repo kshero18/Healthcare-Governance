@@ -1,0 +1,11 @@
+check,flagged,checked,unit,kind
+Pandas-null cells,0,1625000,cells,Completeness
+Rows with invalid count values,0,25000,rows,Validity
+Rows with missing or non-binary readmission flag,0,25000,rows,Validity
+Duplicate encoded rows after the first occurrence,0,25000,rows,Uniqueness
+Fields with one non-null value,5,65,columns,Profiling
+Hospital stays beyond 3 sample standard deviations,277,25000,rows,Review flag
+Payer code marked ?,10005,25000,rows,Encoded marker
+Medical specialty marked ?,12295,25000,rows,Encoded marker
+Glucose serum result marked None,23627,25000,rows,Encoded marker
+A1C result marked None,20737,25000,rows,Encoded marker

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital readmissions data quality</title>
+<style>
+:root {font-family: system-ui, sans-serif; color: #182d42; background: #edf2f5}
+* {box-sizing: border-box}
+body {margin: 0; line-height: 1.5}
+main {max-width: 76rem; margin: auto; padding: clamp(1rem, 4vw, 3.5rem)}
+h1 {font-size: clamp(1.8rem, 4vw, 3.1rem); line-height: 1.1; letter-spacing: -.035em; margin: .3em 0}
+h2 {font-size: 1.2rem; margin: 0 0 1rem}
+p {max-width: 74ch; color: #43576a; margin: 0 0 1rem}
+.cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin: 1.75rem 0}
+article, section {background: white; border: 1px solid #d4dfe6; border-radius: .8rem; padding: 1.2rem}
+article strong {display: block; font-size: 2rem}
+.grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr)); gap: 1rem}
+.bar {margin: 1rem 0}
+.bar div {display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap}
+meter {height: 1.1rem; width: 100%; accent-color: #17685c}
+meter::-webkit-meter-optimum-value {background: #17685c}
+meter::-moz-meter-bar {background: #17685c}
+table {border-collapse: collapse; width: 100%; font-size: .88rem}
+th, td {border-bottom: 1px solid #dce5ed; padding: .6rem .35rem; text-align: left; vertical-align: top}
+thead {color: #43576a}
+details {margin-top: 1.1rem; overflow-wrap: anywhere}
+footer {margin-top: 1.25rem}
+</style>
+</head>
+<body><main>
+<header><h1>Hospital readmissions data quality</h1><p>Assess the encoded dataset before using it for analysis.</p></header>
+<div class="cards"><article><span>Records</span><strong>25,000</strong></article>
+<article><span>Fields</span><strong>65</strong></article>
+<article><span>Pandas-null cells</span><strong>0</strong></article>
+<article><span>Fields with one value</span><strong>5</strong></article></div>
+<div class="grid">
+<section><h2>Encoded unknown and None values</h2>
+<p>These values are stored in indicator columns. Each bar uses all records as its denominator. A record may appear in more than one bar.</p><div class="bar"><div><strong>Payer code marked ?</strong><span>10,005 of 25,000 · 40.0%</span></div><meter aria-label="Payer code marked ?" value="10005" max="25000">10005 of 25000</meter></div>
+<div class="bar"><div><strong>Medical specialty marked ?</strong><span>12,295 of 25,000 · 49.2%</span></div><meter aria-label="Medical specialty marked ?" value="12295" max="25000">12295 of 25000</meter></div>
+<div class="bar"><div><strong>Glucose serum result marked None</strong><span>23,627 of 25,000 · 94.5%</span></div><meter aria-label="Glucose serum result marked None" value="23627" max="25000">23627 of 25000</meter></div>
+<div class="bar"><div><strong>A1C result marked None</strong><span>20,737 of 25,000 · 82.9%</span></div><meter aria-label="A1C result marked None" value="20737" max="25000">20737 of 25000</meter></div></section>
+<section><h2>Rule results</h2>
+<table><thead><tr><th scope="col">Check</th><th scope="col">Flagged</th><th scope="col">Checked</th><th scope="col">Type</th></tr></thead><tbody><tr><th scope='row'>Pandas-null cells</th><td>0</td><td>1,625,000 cells</td><td>Completeness</td></tr>
+<tr><th scope='row'>Rows with invalid count values</th><td>0</td><td>25,000 rows</td><td>Validity</td></tr>
+<tr><th scope='row'>Rows with missing or non-binary readmission flag</th><td>0</td><td>25,000 rows</td><td>Validity</td></tr>
+<tr><th scope='row'>Duplicate encoded rows after the first occurrence</th><td>0</td><td>25,000 rows</td><td>Uniqueness</td></tr>
+<tr><th scope='row'>Fields with one non-null value</th><td>5</td><td>65 columns</td><td>Profiling</td></tr>
+<tr><th scope='row'>Hospital stays beyond 3 sample standard deviations</th><td>277</td><td>25,000 rows</td><td>Review flag</td></tr></tbody></table>
+<details><summary>Fields with one observed value</summary><p><code>acetohexamide_No</code>, <code>examide_No</code>, <code>citoglipton_No</code>, <code>metformin-rosiglitazone_No</code>, <code>metformin-pioglitazone_No</code></p></details></section>
+</div>
+<footer><p>The stay-duration check flags statistical extremes for review. Source field definitions and clinical context are needed to resolve their meaning.</p></footer>
+</main></body></html>
